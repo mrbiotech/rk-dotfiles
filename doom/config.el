@@ -21,8 +21,8 @@
 ;; See 'C-h v doom-font' for documentation and more examples of what they
 ;; accept. For example:
 ;;
-(setq doom-font (font-spec :family "RobotoMonoNerdFont" :size 14 :weight 'medium)
-      doom-variable-pitch-font (font-spec :family "RobotoMonoNerdFont" :size 24))
+(setq doom-font (font-spec :family "FiraCodeNerdFont" :size 16 :weight 'medium)
+      doom-variable-pitch-font (font-spec :family "FiraCodeNerdFont" :size 32))
 ;;
 ;; If you or Emacs can't find your font, use 'M-x describe-font' to look them
 ;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
@@ -32,7 +32,7 @@
 ;; There are two ways to load a theme. Both assume the theme is installed and
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
-(setq doom-theme 'doom-opera
+(setq doom-theme 'rk-doom-tomorrow-day
       doom-themes-treemacs-enable-variable-pitch nil)
 
 (setq solaire-global-mode +1)
@@ -50,6 +50,7 @@
                          )
       user-full-name "Rich Kulesus, PhD"
       user-mail-address "rkulesus@pel-freez.com")
+(setq org-tags-column -80)
 
 (add-hook! rainbow-mode-hook
            (hl-line-mode (if rainbow-mode -1 +1)))
@@ -105,10 +106,10 @@
   :custom
   (doom-modeline-major-mode-icon t))
 
-(use-package! olivetti
-  :config
-  (setq-default olivetti-body-width 130)
-  (add-hook 'mixed-pitch-mode-hook (lambda () (setq-local olivetti-body-width 80))))
+;;(use-package! olivetti
+;;  :config
+;;  (setq-default olivetti-body-width 130)
+;;  (add-hook 'mixed-pitch-mode-hook (lambda () (setq-local olivetti-body-width 80))))
 
 ;;(use-package! auto-olivetti
 ;;  :custom

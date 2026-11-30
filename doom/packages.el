@@ -49,7 +49,7 @@
 ;; ...Or *all* packages (NOT RECOMMENDED; will likely break things)
 ;; (unpin! t)
 
-(package! olivetti)
+;;(package! olivetti)
 ;;(package! org-super-agenda)
 ;;(package! auto-olivetti)
 

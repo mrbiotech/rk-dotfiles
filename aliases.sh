@@ -15,6 +15,7 @@ alias todoterm='emacs -nw $ORGTODO'
 alias open='explorer.exe'
 alias python='python3'
 alias doglog="git log --all --decorate --oneline --graph"
+alias countfiles="find . -type f | sed -n 's/.*\.//g' | sort | uniq -c | sort -nr"
 alias uvr='uv run'
 alias uva='uv add'
 alias uvs='uv sync'

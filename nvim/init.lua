@@ -23,7 +23,7 @@ vim.cmd("set splitright")
 o.encoding="utf-8"
 -- material-oceanic, habamax, material-darker, material-lighter, nightfox, terafox, unokai, zephyr
 --vim.cmd("colorscheme kanagawa-wave")
-vim.cmd("colorscheme miasma")
+vim.cmd("colorscheme kanagawa")
 --vim.cmd("set guifont=ZedMono NFP:h12")
 vim.cmd("set hlsearch")
 vim.cmd("set showmode")
