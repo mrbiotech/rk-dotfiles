@@ -32,6 +32,8 @@ return {
                         { icon = " ", key = "s", desc = "Restore Session", section = "session" },
                         { icon = "󱢡 ", key = "P", desc = "Playtime", action = ":Playtime curds-and-whey" },
                         { icon = " ", key = "L", desc = "Lazy", action = ":Lazy", enabled = package.loaded.lazy ~= nil },
+                        { icon = "🧱 ", key = "M", desc = "Mason", action = ":Mason", enabled = package.loaded.lazy ~= nil },
+                        { icon = "🌳 ", key = "T", desc = "Tree-Sitter", action = ":TSUpdated", enabled = package.loaded.lazy ~= nil },
                         { icon = " ", key = "q", desc = "Quit", action = ":qa" },
                     },
                     -- Used by the `header` section
@@ -143,6 +145,8 @@ return {
 	        l.syntax = 'default'
 	        l.path_html = l.path .. '/html'
 	        l.template_path = l.path_html .. '/templates'
+            l.template_default = 'default'
+            l.template_ext = '.html'
             l.auto_toc=1
             l.auto_export=1
             vim.g.vimwiki_list = { l, }
@@ -396,7 +400,6 @@ return {
             vim.keymap.set('n', '<leader>da', function() require('duck').cook_all() end, {})
         end
     },
-    { 'saghen/blink.lib' },
     {
         'jim-fx/sudoku.nvim',
         cmd = 'Sudoku',
@@ -416,7 +419,7 @@ return {
             'rafamadriz/friendly-snippets',
         },
         build = function()
-            require('blink.cmp').build():wait(60000)
+            require('blink.cmp').build():wait(60000000)
         end,
 
         ---@module 'blink.cmp'
@@ -425,8 +428,7 @@ return {
             keymap = { preset = 'default' },
             completion = { documentation = { auto_show = true } },
             sources = { default = { 'lsp', 'path', 'snippets', 'buffer' } },
-            -- fuzzy = { implementation = "lua" },
-            fuzzy = { implementation = "lua" },
+            fuzzy = { implementation = "rust" },
         },
     },
     {
