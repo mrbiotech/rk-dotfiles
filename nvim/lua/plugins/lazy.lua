@@ -145,6 +145,8 @@ return {
 	        l.syntax = 'default'
 	        l.path_html = l.path .. '/html'
 	        l.template_path = l.path_html .. '/templates'
+            l.template_default = 'default'
+            l.template_ext = '.html'
             l.auto_toc=1
             l.auto_export=1
             vim.g.vimwiki_list = { l, }
@@ -417,7 +419,7 @@ return {
             'rafamadriz/friendly-snippets',
         },
         build = function()
-            require('blink.cmp').build():wait(60000)
+            require('blink.cmp').build():wait(60000000)
         end,
 
         ---@module 'blink.cmp'

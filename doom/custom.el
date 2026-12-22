@@ -11,7 +11,9 @@
      "/home/richk/void-projects/Pel-Freez-Outbound.org"
      "/home/richk/void-projects/Pel-Freez-Web-Issues.org"
      "/home/richk/Info/org/20260526-MS-Adaptive-Cards.org"
-     "/home/richk/Info/org/Doom-Emacs-Cheatsheet.org")))
+     "/home/richk/Info/org/Doom-Emacs-Cheatsheet.org"))
+ '(org-safe-remote-resources
+   '("\\`https://fniessen\\.github\\.io/org-html-themes/org/theme-bigblow\\.setup\\'")))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
