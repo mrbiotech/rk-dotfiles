@@ -28,6 +28,7 @@
     ~/.config/alacritty/alacritty.yml: alacritty.yml
     ~/.config/doom: doom
     ~/.config/dunst/dunstrc: dunstrc
+    ~/.config/fastfetch: fastfetch
     ~/.config/hypr: hypr
     ~/.config/kitty/kitty.conf: kitty.conf
     ~/.config/niri: niri
