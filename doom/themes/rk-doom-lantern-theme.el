@@ -170,12 +170,12 @@ Can be an integer to determine the exact padding."
    (ediff-current-diff-C        :foreground blue :weight 'bold :background (doom-lighten blue 0.4))
 
    ;;;; org <built-in>
-   ((org-document-title &override) :height 1.8)
-   ((org-agenda-structure &override) :height 1.6)
-   ((org-agenda-date &override) :height 1.6)
-   ((org-agenda-date-today &override) :height 1.6)
-   ((org-agenda-date-weekend &override) :height 1.6)
-   (org-level-1 :bold t :foreground ochre :weight 'bold :height 1.3)
+   ((org-document-title &override) :height 2.2)
+   ((org-agenda-structure &override) :height 1.8)
+   ((org-agenda-date &override) :height 1.8)
+   ((org-agenda-date-today &override) :height 1.8)
+   ((org-agenda-date-weekend &override) :height 1.8)
+   (org-level-1 :bold t :foreground ochre :weight 'bold :height 1.6)
    (org-level-2 :foreground yellow)
    (org-level-3 :foreground orange)
 

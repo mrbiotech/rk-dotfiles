@@ -552,12 +552,21 @@ determine the exact padding."
     :background bg-alt
     :extend t)
    ((org-document-title &override)
+<<<<<<< HEAD
     :foreground magenta :height 1.8)
    ((org-level-1 &override) :height 1.3)
    ((org-agenda-structure &override) :height 1.6)
    ((org-agenda-date &override) :height 1.6)
    ((org-agenda-date-today &override) :height 1.6)
    ((org-agenda-date-weekend &override) :height 1.6)
+=======
+    :foreground magenta :height 2.0)
+   ((org-level-1 &override) :height 1.6)
+   ((org-agenda-structure &override) :height 1.8)
+   ((org-agenda-date &override) :height 1.8)
+   ((org-agenda-date-today &override) :height 1.8)
+   ((org-agenda-date-weekend &override) :height 1.8)
+>>>>>>> refs/remotes/origin/main
 
    ;; js2-mode
    (js2-function-param    :foreground blue)

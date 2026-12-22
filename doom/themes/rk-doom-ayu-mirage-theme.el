@@ -163,12 +163,21 @@ determine the exact padding."
 
   ;;;; Base theme face overrides
   (;;;; Variable heading sizes (leuven-style)
+<<<<<<< HEAD
    ((org-level-1 &override) :height 1.3)
    ((org-document-title &override) :height 1.8)
    ((org-agenda-structure &override) :height 1.6)
    ((org-agenda-date &override) :height 1.6)
    ((org-agenda-date-today &override) :height 1.6)
    ((org-agenda-date-weekend &override) :height 1.6)
+=======
+   ((org-level-1 &override) :height 1.6)
+   ((org-document-title &override) :height 2.2)
+   ((org-agenda-structure &override) :height 1.8)
+   ((org-agenda-date &override) :height 1.8)
+   ((org-agenda-date-today &override) :height 1.8)
+   ((org-agenda-date-weekend &override) :height 1.8)
+>>>>>>> refs/remotes/origin/main
    ((line-number &override) :foreground base4)
    ((line-number-current-line &override) :foreground fg)
    (diff-removed :foreground vcs-removed)
