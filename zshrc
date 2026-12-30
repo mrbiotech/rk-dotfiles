@@ -20,28 +20,79 @@ if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
 fi
 
-# Customize to your needs...
-
+# http://jeroenjanssens.com/2013/08/16/quickly-navigate-your-filesystem-from-the-command-line.html
 # http://jeroenjanssens.com/2013/08/16/quickly-navigate-your-filesystem-from-the-command-line.html
 export MARKPATH=$HOME/.marks
-function jump { 
+
+# Mark name -> variable name: windls -> WINDLS, my-proj -> MY_PROJ, 2024 -> _2024
+function _markvar {
+    local var
+    var=$(printf '%s' "$1" | tr '[:lower:]' '[:upper:]' | tr -c 'A-Z0-9_' '_')
+    case $var in [0-9]*) var="_$var" ;; esac
+    printf '%s' "$var"
+}
+# Export a mark's variable, unless that name already holds something else
+function _exportmark {
+    local var target current
+    var=$(_markvar "$1")
+    target=$(readlink "$MARKPATH/$1") || return 1
+    eval "current=\${$var-}"
+    if [ -n "$current" ] && [ "$current" != "$target" ]; then
+        return 1
+    fi
+    export "$var=$target"
+}
+function jump {
     cd -P "$MARKPATH/$1" 2>/dev/null || echo "No such mark: $1"
 }
-function mark { 
-    mkdir -p "$MARKPATH"; ln -s "$(pwd)" "$MARKPATH/$1"
+function mark {
+    local name="${1:-$(basename "$PWD")}"
+    if [ -L "$MARKPATH/$name" ]; then
+        echo "Mark already exists: $name (unmark it first)"
+        return 1
+    fi
+    mkdir -p "$MARKPATH" && ln -s "$(pwd)" "$MARKPATH/$name" || return 1
+    _exportmark "$name" || echo "Marked, but \$$(_markvar "$name") is already in use, so it was left alone"
 }
-function unmark { 
+function unmark {
+    local var target current
+    if [ ! -L "$MARKPATH/$1" ]; then
+        echo "No such mark: $1"
+        return 1
+    fi
+    var=$(_markvar "$1")
+    target=$(readlink "$MARKPATH/$1")
     rm -i "$MARKPATH/$1"
+    # Only unset if the mark is really gone and the variable is ours
+    eval "current=\${$var-}"
+    if [ ! -L "$MARKPATH/$1" ] && [ "$current" = "$target" ]; then
+        unset "$var"
+    fi
 }
 function marks {
     \ls -l "$MARKPATH" | tail -n +2 | sed 's/  / /g' | cut -d' ' -f9- | awk -F ' -> ' '{printf "%-10s -> %s\n", $1, $2}'
 }
-function _completemarks {
-  reply=($(ls $MARKPATH))
-}
 
-compctl -K _completemarks jump
-compctl -K _completemarks unmark
+# Recreate the variables for existing marks in each new shell
+while IFS= read -r _mark; do
+    _exportmark "$_mark"
+done < <(command ls -1 "$MARKPATH" 2>/dev/null)
+unset _mark
+
+# Tab completion
+if [ -n "$ZSH_VERSION" ]; then
+    function _completemarks {
+        reply=($(command ls "$MARKPATH"))
+    }
+    compctl -K _completemarks jump
+    compctl -K _completemarks unmark
+elif [ -n "$BASH_VERSION" ]; then
+    function _completemarks {
+        COMPREPLY=($(compgen -W "$(command ls "$MARKPATH")" -- "${COMP_WORDS[COMP_CWORD]}"))
+    }
+    complete -F _completemarks jump unmark
+fi
+
 fpath=(~/.zsh/completions $fpath)
 autoload -Uz compinit
 
